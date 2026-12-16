@@ -13,7 +13,7 @@ export default function Admin(){
  const [productForm,setProductForm]=useState(null),[categoryName,setCategoryName]=useState(""),[materialForm,setMaterialForm]=useState({name:"",price_per_kg:0}),[supplyForm,setSupplyForm]=useState({name:"",unit:"unidad",unit_cost:0});
  const [editingProduct,setEditingProduct]=useState(null),[editingCategory,setEditingCategory]=useState(null),[editingMaterial,setEditingMaterial]=useState(null),[editingSupply,setEditingSupply]=useState(null);
  const [settingsForm,setSettingsForm]=useState(null);
- useEffect(()=>{supabase.auth.getSession().then(({data})=>{setSession(data.session);setBusy(false)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
+ useEffect(()=>{if(!supabase){setBusy(false);setError("Falta configurar la conexión con Supabase en Vercel.");return;}supabase.auth.getSession().then(({data})=>{setSession(data.session);setBusy(false)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
  useEffect(()=>{if(session) loadAll()},[session]);
  async function loadAll(){
   setBusy(true);setError("");
