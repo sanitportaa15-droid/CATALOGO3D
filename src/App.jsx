@@ -18,6 +18,7 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Todos");
   const [cartOpen, setCartOpen] = useState(false);
+  const [cartNotice, setCartNotice] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -60,7 +61,7 @@ export default function App() {
   const count = Object.values(cart).reduce((a,b) => a+b, 0);
   const selected = products.filter(p => cart[p.id]);
   const total = useMemo(() => selected.reduce((sum,p) => sum + p.price * cart[p.id], 0), [selected, cart]);
-  const add = id => setCart(old => ({...old, [id]:(old[id] || 0)+1}));
+  const add = id => {const product=products.find(p=>p.id===id);setCart(old => ({...old, [id]:(old[id] || 0)+1}));setCartNotice(`${product?.name||"Producto"} agregado al pedido`);window.clearTimeout(window.__catalogCartToast);window.__catalogCartToast=window.setTimeout(()=>setCartNotice(""),2600);};
   const change = (id, delta) => setCart(old => { const next = {...old, [id]:Math.max(0,(old[id] || 0)+delta)}; if (!next[id]) delete next[id]; return next; });
   const setCustomerField = (field, value) => setCustomer(old => ({...old,[field]:value}));
 
@@ -101,6 +102,8 @@ export default function App() {
       <section className="about" id="taller"><div className="about-mark"><Box size={29}/></div><div><div className="eyebrow">DEL DISEÑO A TUS MANOS</div><h2>Hecho con detalle.<br/><em>Pensado para durar.</em></h2></div><p>Trabajamos cada pieza bajo pedido, cuidando el diseño y los detalles para que recibas un objeto especial, creado especialmente para vos.</p></section>
     </main>
     <footer id="contacto"><a className="brand" href="#"><span className="brand-icon"><Box size={18}/></span><span>CATÁLOGO<span className="brand-muted">3D</span><small>OBJETOS CON OTRA DIMENSIÓN</small></span></a><span>Diseñado para crear algo distinto. © {new Date().getFullYear()}</span><a href="https://instagram.com" aria-label="Instagram"><Instagram size={18}/></a></footer>
+    {cartNotice && <div className="cart-toast" role="status" aria-live="polite"><span className="toast-check">✓</span><span>{cartNotice}</span><button onClick={()=>{setCartOpen(true);setCartNotice("");}}>Ver pedido</button><button className="toast-close" aria-label="Cerrar aviso" onClick={()=>setCartNotice("")}><X size={15}/></button></div>}
+    {count>0 && !cartOpen && <button className="floating-cart" onClick={()=>setCartOpen(true)}><ShoppingBag size={18}/><span>Ver pedido</span><b>{count}</b><strong>{money(total)}</strong></button>}
     {cartOpen && <div className="backdrop" onClick={() => setCartOpen(false)}><aside className="drawer" onClick={e => e.stopPropagation()}><div className="drawer-head"><div><div className="eyebrow">TU SELECCIÓN</div><h2>Mi pedido</h2></div><button className="close" onClick={() => setCartOpen(false)} aria-label="Cerrar"><X/></button></div>
       {count === 0 ? <div className="empty">Todavía no agregaste productos.</div> : <><div className="cart-lines">{selected.map(p => <div className="cart-line" key={p.id}><div className={`cart-thumb ${p.color}`}>{p.image ? <img src={p.image} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/> : <Box/>}</div><div className="line-info"><strong>{p.name}</strong><span>{money(p.price)}</span><div className="quantity"><button onClick={() => change(p.id,-1)}><Minus size={13}/></button><span>{cart[p.id]}</span><button onClick={() => change(p.id,1)}><Plus size={13}/></button></div></div><b>{money(p.price*cart[p.id])}</b></div>)}</div>
       <div className="customer-fields"><input value={customer.name} onChange={e=>setCustomerField("name",e.target.value)} placeholder="Tu nombre (obligatorio)"/><input value={customer.phone} onChange={e=>setCustomerField("phone",e.target.value)} placeholder="Teléfono (opcional)"/><input value={customer.email} onChange={e=>setCustomerField("email",e.target.value)} placeholder="Email (opcional)"/><textarea value={customer.notes} onChange={e=>setCustomerField("notes",e.target.value)} placeholder="Aclaraciones del pedido (opcional)" rows="2"/></div>
