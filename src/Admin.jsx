@@ -21,7 +21,8 @@ export default function Admin(){
    supabase.from("products").select("*,categories(name),materials(name,price_per_kg)").order("created_at",{ascending:false}),
    supabase.from("categories").select("*").order("sort_order"),
    supabase.from("materials").select("*").order("name"),
-   supabase.from("supplies").select("*").order("name"),\n   supabase.from("product_supplies").select("*"),
+   supabase.from("supplies").select("*").order("name"),
+   supabase.from("product_supplies").select("*"),
    supabase.from("orders").select("*,order_items(*)").order("created_at",{ascending:false}),
    supabase.from("store_settings").select("*").eq("id",1).single(),
    supabase.from("profiles").select("id,email,role").eq("id",session.user.id).single()
