@@ -34,7 +34,7 @@ export default function App() {
         return;
       }
       const [productResult, categoryResult] = await Promise.all([
-        supabase.from("products").select("id,name,description,sale_price,image_urls,category_id,is_featured,undefined").eq("is_active", true).order("created_at", {ascending:false}),
+        supabase.from("products").select("id,name,description,sale_price,image_urls,category_id,is_featured,categories(name,parent_id)").eq("is_active", true).order("created_at", {ascending:false}),
         supabase.from("categories").select("id,name,parent_id").eq("is_active", true).order("sort_order")
       ]);
       if (!active) return;
