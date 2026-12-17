@@ -19,7 +19,7 @@ export default function Admin(){
  async function loadAll(){
   setBusy(true);setError("");
   const [pr,cr,mr,sr,ps,or,st,prof]=await Promise.all([
-   supabase.from("products").select("*,categories(name),materials(name,price_per_kg)").order("created_at",{ascending:false}),
+   supabase.from("products").select("*").order("created_at",{ascending:false}),
    supabase.from("categories").select("*").order("sort_order"),
    supabase.from("materials").select("*").order("name"),
    supabase.from("supplies").select("*").order("name"),
@@ -29,7 +29,7 @@ export default function Admin(){
    supabase.from("profiles").select("id,email,role").eq("id",session.user.id).single()
   ]);
   if(prof.error||prof.data?.role!=="admin"){setProfile(prof.data||null);setError("Tu usuario todavía no tiene permisos de administrador. Hay que asignarle el rol admin desde Supabase.");setBusy(false);return}
-  setProfile(prof.data);setProducts(pr.data||[]);setCategories(cr.data||[]);setMaterials(mr.data||[]);setSupplies(sr.data||[]);setProductSupplies(ps.data||[]);setOrders(or.data||[]);setSettings(st.data);setSettingsForm(st.data);setBusy(false);
+  setProfile(prof.data);setCategories(cr.data||[]);setProducts((pr.data||[]).map(p=>({...p,categories:(cr.data||[]).find(cat=>cat.id===p.category_id)||null})));setMaterials(mr.data||[]);setSupplies(sr.data||[]);setProductSupplies(ps.data||[]);setOrders(or.data||[]);setSettings(st.data);setSettingsForm(st.data);setBusy(false);
   const firstError=[pr,cr,mr,sr,ps,or,st].find(x=>x.error);if(firstError)setError(firstError.error.message);
  }
  async function signIn(e){e.preventDefault();setError("");const {error}=await supabase.auth.signInWithPassword({email,password});if(error)setError(error.message)}
