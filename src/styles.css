@@ -53,3 +53,27 @@
 .catalog-image-open img{display:block;width:100%;height:auto!important;max-height:none!important;object-fit:contain!important}
 .product-image:has(.catalog-image-open){background:#fff}
 .product-image:has(.catalog-image-open) .tag{z-index:3}
+
+
+/* Custom made-to-order portfolio and WhatsApp contact */
+.custom-works{padding:76px 5.2%;background:#f5f5f0}
+.custom-works h2,.whatsapp-contact h2{font-size:clamp(30px,4vw,48px);font-weight:500;letter-spacing:-.045em;margin:12px 0}
+.custom-works h2 em,.whatsapp-contact h2 em{font-family:Georgia,serif;color:#788166;font-weight:400}
+.custom-works-intro{color:#85877c;max-width:620px;line-height:1.7;margin:0 0 28px}
+.custom-works-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.custom-work-card{background:white;border:1px solid #e7e7df;overflow:hidden}
+.custom-work-card img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:#fff}
+.custom-work-card>div{padding:18px}
+.custom-work-card h3{font-size:18px;margin:0 0 8px}
+.custom-work-card p{color:#85877c;line-height:1.6;margin:0}
+.custom-works-empty{padding:26px;background:#fff;color:#85877c}
+.whatsapp-contact{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:64px 5.2%;background:#fff}
+.whatsapp-contact p{color:#85877c}
+.whatsapp-contact-link{display:flex;align-items:center;gap:14px;padding:16px 20px;background:#e9eee4;color:#34402f;text-decoration:none;border-radius:12px;min-width:min(320px,100%)}
+.whatsapp-contact-link>svg:first-child{color:#287c4b}
+.whatsapp-contact-link span{display:flex;flex-direction:column;gap:4px;flex:1}
+.whatsapp-contact-link small{color:#6d7564}
+.work-admin-images{display:flex;flex-wrap:wrap;gap:12px}
+.work-admin-images img{display:block;width:120px;height:auto;max-height:150px;object-fit:contain;border:1px solid var(--line);border-radius:6px}
+.admin-nav{gap:10px}
+@media(max-width:650px){.custom-works{padding:52px 22px}.custom-works-grid{grid-template-columns:1fr 1fr;gap:12px}.custom-work-card>div{padding:12px}.custom-work-card h3{font-size:14px}.custom-work-card p{font-size:12px}.whatsapp-contact{padding:48px 22px;align-items:stretch;flex-direction:column}.whatsapp-contact-link{box-sizing:border-box;width:100%;min-width:0}}
