@@ -77,3 +77,13 @@
 .work-admin-images img{display:block;width:120px;height:auto;max-height:150px;object-fit:contain;border:1px solid var(--line);border-radius:6px}
 .admin-nav{gap:10px}
 @media(max-width:650px){.custom-works{padding:52px 22px}.custom-works-grid{grid-template-columns:1fr 1fr;gap:12px}.custom-work-card>div{padding:12px}.custom-work-card h3{font-size:14px}.custom-work-card p{font-size:12px}.whatsapp-contact{padding:48px 22px;align-items:stretch;flex-direction:column}.whatsapp-contact-link{box-sizing:border-box;width:100%;min-width:0}}
+
+
+/* Center the quote/WhatsApp contact block at the bottom of the home page */
+.whatsapp-contact{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+.whatsapp-contact>div{width:100%;max-width:680px}
+.whatsapp-contact-link{width:max-content;max-width:100%;min-width:300px;justify-content:center;margin:0 auto}
+@media(max-width:650px){
+  .whatsapp-contact{align-items:center;text-align:center}
+  .whatsapp-contact-link{width:100%;min-width:0;max-width:360px}
+}
