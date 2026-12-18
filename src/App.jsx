@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Box, Instagram, Menu, Minus, Plus, Search, ShoppingBag, Sparkles, X, LoaderCircle } from "lucide-react";
+import { ArrowRight, Box, Instagram, Menu, Minus, Plus, Search, ShoppingBag, Sparkles, X, LoaderCircle, MessageCircle } from "lucide-react";
 import { isSupabaseConfigured, supabase } from "./lib/supabase";
 
 const money = n => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(Number(n || 0));
@@ -14,6 +14,7 @@ function ProductVisual({ color, image, name, onImageClick }) {
 export default function App() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [customWorks, setCustomWorks] = useState([]);
   const [cart, setCart] = useState({});
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Todos");
@@ -34,9 +35,10 @@ export default function App() {
         setLoading(false);
         return;
       }
-      const [productResult, categoryResult] = await Promise.all([
+      const [productResult, categoryResult, worksResult] = await Promise.all([
         supabase.from("products").select("id,name,description,sale_price,image_urls,category_id,is_featured,categories(name,parent_id)").eq("is_active", true).order("created_at", {ascending:false}),
-        supabase.from("categories").select("id,name,parent_id").eq("is_active", true).order("sort_order")
+        supabase.from("categories").select("id,name,parent_id").eq("is_active", true).order("sort_order"),
+        supabase.from("custom_works").select("id,title,description,image_urls,created_at").eq("is_active", true).order("created_at", {ascending:false})
       ]);
       if (!active) return;
       if (productResult.error) setLoadError("No pudimos cargar el catálogo: " + productResult.error.message);
@@ -91,7 +93,7 @@ export default function App() {
     <div className="announcement"><Sparkles size={13}/> DISEÑOS ÚNICOS · IMPRESOS BAJO PEDIDO</div>
     <header className="header">
       <a className="brand" href="#"><span className="brand-icon"><Box size={20}/></span><span>CATÁLOGO<span className="brand-muted">3D</span><small>OBJETOS CON OTRA DIMENSIÓN</small></span></a>
-      <nav className={menuOpen ? "nav open" : "nav"}><a href="#catalogo" onClick={() => setMenuOpen(false)}>Catálogo</a><a href="#taller" onClick={() => setMenuOpen(false)}>El taller</a><a href="#contacto" onClick={() => setMenuOpen(false)}>Contacto</a></nav>
+      <nav className={menuOpen ? "nav open" : "nav"}><a href="#catalogo" onClick={() => setMenuOpen(false)}>Catálogo</a><a href="#trabajos" onClick={() => setMenuOpen(false)}>Trabajos a pedido</a><a href="#taller" onClick={() => setMenuOpen(false)}>El taller</a><a href="#contacto" onClick={() => setMenuOpen(false)}>Contacto</a></nav>
       <div className="header-actions"><button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menú">{menuOpen ? <X/> : <Menu/>}</button><button className="cart-button" onClick={() => setCartOpen(true)}><ShoppingBag size={17}/> <span>Mi pedido</span><b>{count}</b></button></div>
     </header>
     <main>
@@ -100,9 +102,9 @@ export default function App() {
         <div className="filters">{["Todos", ...categories.map(c=>c.parent_id?`${categories.find(p=>p.id===c.parent_id)?.name||"Otros"} / ${c.name}`:c.name)].map(c => <button key={c} className={category === c ? "filter active" : "filter"} onClick={() => setCategory(c)}>{c}</button>)}</div>
         {loading ? <div className="empty"><LoaderCircle className="spin" size={22}/> Cargando productos...</div> : loadError ? <div className="empty">{loadError}</div> : <><div className="grid">{visible.map(p => <article className="card" key={p.id}><div className="product-image"><ProductVisual color={p.color} image={p.image} name={p.name} onImageClick={() => setProductImagePreview({src:p.image,name:p.name})}/>{p.tag && <span className="tag">{p.tag}</span>}</div><div className="product-info"><div className="category">{p.category}</div><h3>{p.name}</h3><p>{p.description}</p><div className="product-bottom"><strong>{money(p.price)}</strong><div className="product-quantity" aria-label={`Cantidad de ${p.name}`}><button type="button" onClick={() => change(p.id,-1)} disabled={!cart[p.id]} aria-label={`Quitar una unidad de ${p.name}`}><Minus size={14}/></button><span>{cart[p.id]||0}</span><button type="button" onClick={() => add(p.id)} aria-label={`Agregar una unidad de ${p.name}`}><Plus size={14}/></button></div></div></div></article>)}</div>{visible.length === 0 && <div className="empty">Todavía no hay productos publicados. Cuando cargues productos activos desde el panel de administración, aparecerán acá.</div>}</>}
       </section>
-      <section className="about" id="taller"><div className="about-mark"><Box size={29}/></div><div><div className="eyebrow">DEL DISEÑO A TUS MANOS</div><h2>Hecho con detalle.<br/><em>Pensado para durar.</em></h2></div><p>Trabajamos cada pieza bajo pedido, cuidando el diseño y los detalles para que recibas un objeto especial, creado especialmente para vos.</p></section>
+      <section className="custom-works" id="trabajos"><div className="eyebrow">CREACIONES PERSONALIZADAS</div><h2>Trabajos hechos <em>a pedido.</em></h2><p className="custom-works-intro">Algunas ideas que convertimos en piezas únicas. ¿Tenés un proyecto en mente? Lo hacemos realidad.</p>{customWorks.length ? <div className="custom-works-grid">{customWorks.map(work=><article className="custom-work-card" key={work.id}>{work.image_urls?.[0]&&<img src={work.image_urls[0]} alt={work.title}/>}<div><h3>{work.title}</h3>{work.description&&<p>{work.description}</p>}</div></article>)}</div> : <div className="custom-works-empty">Próximamente vas a encontrar acá nuestros trabajos personalizados.</div>}</section>\n      <section className="about" id="taller"><div className="about-mark"><Box size={29}/></div><div><div className="eyebrow">DEL DISEÑO A TUS MANOS</div><h2>Hecho con detalle.<br/><em>Pensado para durar.</em></h2></div><p>Trabajamos cada pieza bajo pedido, cuidando el diseño y los detalles para que recibas un objeto especial, creado especialmente para vos.</p></section>
     </main>
-    <footer id="contacto"><a className="brand" href="#"><span className="brand-icon"><Box size={18}/></span><span>CATÁLOGO<span className="brand-muted">3D</span><small>OBJETOS CON OTRA DIMENSIÓN</small></span></a><span>Diseñado para crear algo distinto. © {new Date().getFullYear()}</span><a href="https://instagram.com" aria-label="Instagram"><Instagram size={18}/></a></footer>
+    <section className="whatsapp-contact" id="contacto"><div><div className="eyebrow">¿TENÉS UNA IDEA?</div><h2>Consultas y <em>presupuestos.</em></h2><p>Contanos qué necesitás y te ayudamos a hacerlo realidad.</p></div><a className="whatsapp-contact-link" href={`https://wa.me/${(import.meta.env.VITE_WHATSAPP_NUMBER || "5493562411626").replace(/\\D/g,"")}`} target="_blank" rel="noreferrer"><MessageCircle size={25}/><span><strong>Consultanos por WhatsApp</strong><small>+54 9 3562 41-1626</small></span><ArrowRight size={18}/></a></section><footer><a className="brand" href="#"><span className="brand-icon"><Box size={18}/></span><span>CATÁLOGO<span className="brand-muted">3D</span><small>OBJETOS CON OTRA DIMENSIÓN</small></span></a><span>Diseñado para crear algo distinto. © {new Date().getFullYear()}</span><a href="https://instagram.com" aria-label="Instagram"><Instagram size={18}/></a></footer>
     {productImagePreview && <div className="catalog-image-lightbox" role="dialog" aria-modal="true" aria-label={`Imagen ampliada de ${productImagePreview.name}`} onClick={() => setProductImagePreview(null)}><button type="button" className="catalog-image-lightbox-close" onClick={() => setProductImagePreview(null)} aria-label="Cerrar imagen"><X size={23}/></button><img src={productImagePreview.src} alt={productImagePreview.name} onClick={e => e.stopPropagation()}/><span>{productImagePreview.name}</span></div>}
     {cartNotice && <div className="cart-toast" role="status" aria-live="polite"><span className="toast-check">✓</span><span>{cartNotice}</span><button onClick={()=>{setCartOpen(true);setCartNotice("");}}>Ver pedido</button><button className="toast-close" aria-label="Cerrar aviso" onClick={()=>setCartNotice("")}><X size={15}/></button></div>}
     {count>0 && !cartOpen && <button className="floating-cart" onClick={()=>setCartOpen(true)}><ShoppingBag size={18}/><span>Ver pedido</span><b>{count}</b><strong>{money(total)}</strong></button>}
