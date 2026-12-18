@@ -87,3 +87,21 @@
   .whatsapp-contact{align-items:center;text-align:center}
   .whatsapp-contact-link{width:100%;min-width:0;max-width:360px}
 }
+
+
+/* Horizontal custom works carousel: touch swipe on mobile, arrows on desktop */
+.custom-works-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.custom-works-arrows{display:flex;gap:10px;flex-shrink:0;margin-bottom:28px}
+.custom-works-arrows button{width:44px;height:44px;border:1px solid #dfe1d7;border-radius:50%;background:#fff;color:#414a36;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.custom-works-arrows button:hover{background:#414a36;color:#fff}
+.custom-works-track{display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 18px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.custom-work-card{flex:0 0 clamp(250px,30vw,360px);scroll-snap-align:start}
+.custom-work-gallery{display:grid;grid-template-columns:1fr;gap:0}
+.custom-work-gallery img{width:100%;height:auto;max-height:360px;object-fit:contain}
+@media(max-width:650px){
+ .custom-works-heading{align-items:flex-end}
+ .custom-works-arrows{display:none}
+ .custom-works-track{gap:14px;margin-right:-22px;padding-right:22px;scrollbar-width:none}
+ .custom-works-track::-webkit-scrollbar{display:none}
+ .custom-work-card{flex-basis:82vw;max-width:340px}
+}
