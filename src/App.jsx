@@ -15,7 +15,8 @@ export default function App() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [customWorks, setCustomWorks] = useState([]);
-  const worksTrackRef = useRef(null);\n  const scrollWorks = direction => worksTrackRef.current?.scrollBy({left: direction * Math.max(280, worksTrackRef.current.clientWidth * 0.8), behavior: "smooth"});
+  const worksTrackRef = useRef(null);
+  const scrollWorks = direction => worksTrackRef.current?.scrollBy({left: direction * Math.max(280, worksTrackRef.current.clientWidth * 0.8), behavior: "smooth"});
   const [cart, setCart] = useState({});
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Todos");
