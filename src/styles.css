@@ -216,3 +216,23 @@ footer{border-top:1px solid #e9e5dd;background:#faf9f6;padding:26px 6.5%}
 .hero{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
 .hero-copy{max-width:760px!important}
 @media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr)!important}.hero-copy{max-width:100%!important}.hero h1{max-width:100%;font-size:clamp(43px,12vw,52px)}}
+
+
+/* Store navigation: left category sidebar with expandable subcategories */
+.catalog-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:34px;align-items:start;margin-top:34px}
+.category-sidebar{position:sticky;top:24px;border-right:1px solid #e9e5dd;padding:4px 20px 20px 0;min-width:0}
+.category-sidebar-title{font-size:9px;letter-spacing:.19em;font-weight:700;color:#928775;margin:0 0 17px}
+.category-link,.subcategory-link{display:block;width:100%;border:0;background:transparent;text-align:left;color:#69645b;padding:10px 8px;font-size:11px;cursor:pointer;transition:color .18s,background .18s}
+.category-link:hover,.subcategory-link:hover{color:#24231f;background:#f0ede7}
+.category-link.active,.subcategory-link.active{color:#24231f;font-weight:700;background:#f0ede7}
+.category-parent-row{display:flex;align-items:center;gap:3px}
+.category-parent-row .category-link{flex:1;min-width:0}
+.category-expand{width:30px;height:32px;flex:0 0 30px;border:0;background:transparent;color:#817867;display:grid;place-items:center;cursor:pointer}
+.category-expand svg{transition:transform .2s}
+.category-expand[aria-expanded="true"] svg{transform:rotate(180deg)}
+.category-children{margin:0 0 7px 9px;padding-left:10px;border-left:1px solid #d9d1c4}
+.subcategory-link{padding:8px 9px;font-size:10px;color:#888176}
+.catalog-products{min-width:0}
+.catalog-products .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.catalog-layout{grid-template-columns:165px minmax(0,1fr);gap:22px}.catalog-products .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.catalog-layout{grid-template-columns:1fr;gap:22px;margin-top:25px}.category-sidebar{position:static;border-right:0;border-bottom:1px solid #e9e5dd;padding:0 0 16px}.category-sidebar-title{margin-bottom:9px}.category-link,.subcategory-link{padding:9px 8px}.catalog-products .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
