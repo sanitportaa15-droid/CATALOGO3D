@@ -60,7 +60,7 @@ export default function App() {
       else {
         setProducts((productResult.data || []).map((p,i) => ({
           id:p.id, name:p.name, description:p.description || "", price:Number(p.sale_price || 0),
-          category:p.categories?.parent_id ? `${(categoryResult.data||[]).find(c=>c.id===p.categories.parent_id)?.name||"Otros"} / ${p.categories.name}` : (p.categories?.name || "Otros"), images:workImages(p.image_urls), image:p.image_urls?.[0] || "",
+          category:p.categories?.parent_id ? `${(categoryResult.data||[]).find(c=>c.id===p.categories.parent_id)?.name||"Otros"} / ${p.categories.name}` : (p.categories?.name || "Otros"), images:workImages(p.image_urls), image:workImages(p.image_urls)[0] || "",
           color:fallbackColors[i % fallbackColors.length], tag:p.is_featured ? "Destacado" : ""
         })));
       }
