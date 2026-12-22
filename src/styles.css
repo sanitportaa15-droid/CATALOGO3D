@@ -258,3 +258,15 @@ footer{border-top:1px solid #e9e5dd;background:#faf9f6;padding:26px 6.5%}
 .catalog-lightbox-nav.previous{left:24px}
 .catalog-lightbox-nav.next{right:24px}
 @media(max-width:620px){.catalog-lightbox-nav{width:40px;height:40px}.catalog-lightbox-nav.previous{left:12px}.catalog-lightbox-nav.next{right:12px}}
+
+
+/* Project gallery: let every photo define its own height, with no crop or fixed frame */
+.custom-work-card{flex:0 0 clamp(250px,32vw,390px);min-width:0;overflow:hidden}
+.custom-work-gallery{display:flex!important;flex-direction:column;align-items:stretch;width:100%;padding:0!important;margin:0;gap:0}
+.custom-work-gallery img{display:block!important;width:100%!important;max-width:100%;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center;background:transparent}
+.custom-work-card>div:last-child{padding:17px 18px 20px}
+@media(max-width:650px){
+ .custom-work-card{flex:0 0 82vw;max-width:390px}
+ .custom-work-gallery,.custom-work-gallery img{width:100%;max-width:100%}
+ .custom-work-gallery img{height:auto!important;max-height:none!important;object-fit:contain!important}
+}
