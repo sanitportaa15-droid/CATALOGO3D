@@ -210,3 +210,9 @@ footer{border-top:1px solid #e9e5dd;background:#faf9f6;padding:26px 6.5%}
  .whatsapp-contact{padding:48px 22px}
  footer{padding:22px 5%}
 }
+
+
+/* Hero editorial: remove decorative square and use the full content width */
+.hero{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+.hero-copy{max-width:760px!important}
+@media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr)!important}.hero-copy{max-width:100%!important}.hero h1{max-width:100%;font-size:clamp(43px,12vw,52px)}}
