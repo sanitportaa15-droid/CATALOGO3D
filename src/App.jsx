@@ -54,6 +54,8 @@ export default function App() {
       }
       if (categoryResult.error) console.error("Error cargando categorías:", categoryResult.error.message);
       else setCategories(categoryResult.data || []);
+      if (worksResult.error) console.error("Error cargando trabajos por pedido:", worksResult.error.message);
+      else setCustomWorks(worksResult.data || []);
       setLoading(false);
     }
     loadCatalog();
