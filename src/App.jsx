@@ -4,7 +4,7 @@ import { isSupabaseConfigured, supabase } from "./lib/supabase";
 
 const money = n => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(Number(n || 0));
 const fallbackColors = ["sand", "lilac", "sage", "clay"];
-const workImages = value => { let images=value; if(typeof images==="string"){try{images=JSON.parse(images)}catch{return images.trim()?[images]:[]}} if(!Array.isArray(images)) images=images?[images]:[]; return images.map(item=>typeof item==="string"?item:item?.url||item?.publicUrl||item?.public_url||"").filter(Boolean); };
+const workImages = value => { let images=value; if(typeof images==="string"){try{images=JSON.parse(images)}catch{return images.trim()?[images]:[]}} if(!Array.isArray(images)) images=images?[images]:[]; return images.map(item=>typeof item==="string"?item:item?.url||item?.publicUrl||item?.public_url||item?.src||"").filter(Boolean); };
 
 function ProductVisual({ color, images = [], name, onImageClick }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -52,7 +52,7 @@ export default function App() {
         return;
       }
       const [productResult, categoryResult, worksResult] = await Promise.all([
-        supabase.from("products").select("id,name,description,sale_price,variants,image_urls,category_id,is_featured,categories(name,parent_id)").eq("is_active", true).order("created_at", {ascending:false}),
+        supabase.from("products").select("*,categories(name,parent_id)").eq("is_active", true).order("created_at", {ascending:false}),
         supabase.from("categories").select("id,name,parent_id").eq("is_active", true).order("sort_order"),
         supabase.from("custom_works").select("id,title,description,image_urls,created_at").eq("is_active", true).order("created_at", {ascending:false})
       ]);
@@ -61,7 +61,7 @@ export default function App() {
       else {
         setProducts((productResult.data || []).map((p,i) => ({
           id:p.id, name:p.name, description:p.description || "", price:Number(p.sale_price || 0), variants:Array.isArray(p.variants)?p.variants:[],
-          category:p.categories?.parent_id ? `${(categoryResult.data||[]).find(c=>c.id===p.categories.parent_id)?.name||"Otros"} / ${p.categories.name}` : (p.categories?.name || "Otros"), images:workImages(p.image_urls), image:workImages(p.image_urls)[0] || "",
+          category:p.categories?.parent_id ? `${(categoryResult.data||[]).find(c=>c.id===p.categories.parent_id)?.name||"Otros"} / ${p.categories.name}` : (p.categories?.name || "Otros"), images:workImages(p.image_urls ?? p.images ?? p.image_url ?? p.image), image:workImages(p.image_urls ?? p.images ?? p.image_url ?? p.image)[0] || "",
           color:fallbackColors[i % fallbackColors.length], tag:p.is_featured ? "Destacado" : ""
         })));
       }
