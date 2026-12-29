@@ -279,3 +279,10 @@ footer{border-top:1px solid #e9e5dd;background:#faf9f6;padding:26px 6.5%}
 /* Variant cost calculator cards */
 .admin-variant-card{display:grid;gap:12px;padding:16px;border:1px solid var(--line,#e7e3dc);border-radius:12px;margin:12px 0;background:var(--surface,#fff)}
 .admin-variant-card .admin-cost-preview{margin:0}
+
+
+/* Fix robusto de imágenes del catálogo: contenedor visible y foto completa */
+.product-image{display:block!important;width:100%;height:auto!important;min-height:0!important;overflow:visible!important;background:#f4f1eb!important}
+.product-visual{display:block!important;width:100%;height:auto!important;min-height:0!important;overflow:visible!important;background:transparent!important}
+.product-visual .catalog-image-open{display:block!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden!important;background:#fff!important}
+.product-visual .catalog-image-open img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;max-height:520px!important;min-height:120px;object-fit:contain!important;object-position:center!important;background:#fff!important}
