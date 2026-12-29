@@ -6,7 +6,7 @@ const money = n => new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS
 const exactDecimal = value => {const n=Number(value);return Number.isFinite(n)?Number(n.toFixed(2)):0;};
 const statusLabels = {pending:"Pendiente",confirmed:"Confirmado",in_production:"En producción",ready:"Listo para entregar",delivered:"Entregado",cancelled:"Cancelado"};
 const emptyProduct = {name:"",slug:"",description:"",category_id:"",material_id:"",filament_grams:0,print_hours:0,sale_price:0,internal_cost:0,other_cost:0,price_mode:"auto",profit_percent:"",is_active:true,is_featured:false,image_urls:[],supply_lines:[],variants:[]};
-const sizeFromDescription = value => {const match=String(value||"").match(/(\d+(?:[.,]\d+)?)\s*[x×✕]\s*(\d+(?:[.,]\d+)?)(?:\s*(?:mm|cm))?/i);return match?`${match[1].replace(",",".")} × ${match[2].replace(","," .").replace(" .",".")}`:null;};
+const sizeFromDescription = value => {const match=String(value||"").match(/(\d+(?:[.,]\d+)?)\s*(?:[x×✕]|por)\s*(\d+(?:[.,]\d+)?)(?:\s*(?:mm|cm))?/i);return match?`${match[1].replace(",",".")} × ${match[2].replace(",",".")}`:null;};
 
 export default function Admin(){
  const [session,setSession]=useState(null),[profile,setProfile]=useState(null),[section,setSection]=useState("dashboard"),[busy,setBusy]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState("");
