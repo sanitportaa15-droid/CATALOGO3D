@@ -270,3 +270,8 @@ footer{border-top:1px solid #e9e5dd;background:#faf9f6;padding:26px 6.5%}
  .custom-work-gallery,.custom-work-gallery img{width:100%;max-width:100%}
  .custom-work-gallery img{height:auto!important;max-height:none!important;object-fit:contain!important}
 }
+
+/* Editor de variantes de producto */
+.admin-variants-editor{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);background:#faf9f6}.admin-variants-editor h3{margin:0 0 5px}.admin-variants-editor p{margin:0;color:#77736b;font-size:12px;line-height:1.5}.admin-variants-editor .admin-inline-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.7fr) auto;gap:8px}.admin-variants-editor input{min-width:0;width:100%}
+.product-variant-select{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px}.product-variant-select label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#958a78}.product-variant-select select{width:100%;min-height:38px;padding:8px 10px;border:1px solid #ded8ce;background:#fff;color:#292824;font:inherit;font-size:11px;border-radius:0}
+@media(max-width:620px){.admin-variants-editor .admin-inline-form{grid-template-columns:minmax(0,1fr) minmax(90px,.7fr) auto}}
